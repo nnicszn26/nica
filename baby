@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>For My Baby</title>
+    <style>
+        body {
+            background-color: #8A2BE2;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .sticker {
+            font-size: 4em;
+            margin: 20px 0;
+        }
+        button {
+            background-color: #FF69B4;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #FF1493;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.5s;
+        }
+        .modal-content {
+            background-color: #8A2BE2;
+            margin: 5% auto;
+            padding: 20px;
+            border: 2px solid #FF69B4;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            color: white;
+            text-align: center;
+            animation: slideIn 0.5s;
+            box-sizing: border-box;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .close {
+            color: #FF69B4;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: #FF1493;
+        }
+        .boxes {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .box {
+            background-color: rgba(255,255,255,0.2);
+            border: 2px solid #FF69B4;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        .box:hover {
+            transform: scale(1.05);
+        }
+        .box.expanded {
+            /* No width changes needed */
+        }
+        .box-content {
+            display: none;
+            margin-top: 20px;
+        }
+        .box.expanded .box-content {
+            display: block;
+            animation: fadeInContent 0.5s;
+        }
+        .reveal-layout {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        .reveal-left {
+            flex: 1;
+            text-align: center;
+            order: 1;
+        }
+        .reveal-right {
+            flex: 2;
+            width: 100%;
+            order: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        /* Heart shape styling */
+        .heart-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .heart {
+            position: relative;
+            width: 100px;
+            height: 90px;
+            background: #FF69B4;
+            transform: rotate(-45deg);
+            margin: 20px 0;
+        }
+        .heart:before,
+        .heart:after {
+            position: absolute;
+            content: "";
+            width: 100px;
+            height: 100px;
+            background: #FF69B4;
+            border-radius: 50%;
+        }
+        .heart:before {
+            top: -50px;
+            left: 0;
+        }
+        .heart:after {
+            top: 0;
+            left: 50px;
+        }
+        .heart-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(45deg);
+            color: white;
+            font-weight: bold;
+            font-size: 1.2em;
+            user-select: none;
+        }
+        .click-prompt {
+            display: block;
+        }
+        .box.expanded .click-prompt {
+            display: none;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideIn {
+            from { 
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        @keyframes fadeInContent {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @media (min-width: 768px) {
+            body {
+                padding: 50px;
+            }
+            h1 {
+                font-size: 3em;
+            }
+            .sticker {
+                font-size: 5em;
+            }
+            .reveal-layout {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+            .reveal-left {
+                text-align: left;
+                order: 1;
+            }
+            .reveal-right {
+                order: 2;
+            }
+            .heart {
+                width: 150px;
+                height: 135px;
+            }
+            .heart:before,
+            .heart:after {
+                width: 150px;
+                height: 150px;
+            }
+            .heart:before {
+                top: -75px;
+            }
+            .heart:after {
+                left: 75px;
+            }
+            .heart-text {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>For My Baby</h1>
+    <div class="sticker">💞</div>
+    <p>A special gift just for you, my baby.</p>
+    <button id="startBtn">Start</button>
+
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h1>my loveeeeeee</h1>
+            <div class="boxes">
+                <!-- First Box -->
+                <div class="box" onclick="toggleBox(this)">
+                    <h2>A Playlist That Reminds Me of You</h2>
+                    <p class="click-prompt">Click to open!</p>
+                    <div class="box-content">
+                        <div class="reveal-layout">
+                            <div class="reveal-left">
+                                <p>Every track in this playlist brings back memories of our love.</p>
+                                <p>Listen and feel the magic we share.</p>
+                            </div>
+                            <div class="reveal-right">
+                                <iframe src="https://open.spotify.com/embed/playlist/696tILGP7qzHGFTijGrRXE" frameborder="0" allowtransparency="true" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Second Box -->
+                <div class="box" onclick="toggleBox(this)">
+                    <h2>A Message for My Cutie Baby</h2>
+                    <p class="click-prompt">Click to open!</p>
+                    <div class="box-content">
+                        <p>my baby, <br>
+
+<br>i just want you to know how much you mean to me. every single day, you give me a reason to smile, to hope, and to dream a little bigger. you've become such a huge part of my heart -- everything feels softer, brighter, and more beautiful because of you.<br>
+<br>i want to tell you again and again that i'm so proud of you -- from the biggest goals you've achieved down to the smallest things you've done. even the things that others might not notice, i see them all, and i see how much effort you put into everything. you're growing, learning, and trying your best every day, and that's something worth being proud of.<br>
+<br>please don't ever think that you don't have a friend, okay? i'm here to be your friend, your bestfriend, and of course your babyyyy. don't think that you're alone, because you never are. i'm always here to listen to you, no matter what time it is, no matter how small or big your problems are.<br>
+<br>run to me when you feel sad, when things feel heavy, and especially when you feel alone. you're not alone, baby -- you always have me. i'll always be the person you can lean on, the one who'll hold your hand when things get hard, and the one who'll remind you that you're loved more than you could ever imagine.<br>
+<br>i know life isn't always easy, but i'll stay with you through every high and low. i'll be here to cheer you up when you're down, to celebrate with you when you succeed, and to remind you that you're never fighting alone.<br>
+<br>you don't have to pretend to be okay all the time. it's okay to cry, to rest, to just be human. i'll love you through it all -- your good days, your bad days, and every version of you in between. you're my safe place, my favorite person, my peace.<br>
+<br>no matter what happens, i'll always choose you. i'll always be proud of you. i'll always love you -- endlessly, deeply, and truly.<br>
+
+<br>always yours,your baby 💌</p>
+                    </div>
+                </div>
+                <!-- Third Box -->
+                <div class="box" onclick="toggleBox(this)">
+                    <h2>My Heart</h2>
+                    <p class="click-prompt">Click to open!</p>
+                    <div class="box-content">
+                        <div class="reveal-layout">
+                            <div class="reveal-left">
+                                <p>This heart represents my love for you.
+                                         <br>Forever and always, baby    </p>
+                            </div>
+                            <div class="reveal-right">
+                                <div class="heart-container">
+                                    <div class="heart">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>  
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById("myModal");
+        const btn = document.getElementById("startBtn");
+        const span = document.getElementsByClassName("close")[0];
+
+        btn.onclick = function() {
+            modal.style.display = "block";
+        }
+        span.onclick = function() {
+            modal.style.display = "none";
+            document.querySelectorAll('.box').forEach(b => b.classList.remove('expanded'));
+        }
+        window.onclick = function(event) {
+            if(event.target == modal) {
+                modal.style.display = "none";
+                document.querySelectorAll('.box').forEach(b => b.classList.remove('expanded'));
+            }
+        }
+
+        function toggleBox(box) {
+            const allBoxes = document.querySelectorAll('.box');
+            allBoxes.forEach(b => {
+                if (b !== box) b.classList.remove('expanded');
+            });
+            box.classList.toggle('expanded');
+        }
+    </script>
+</body>
+</html>
